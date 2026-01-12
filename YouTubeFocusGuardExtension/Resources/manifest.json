@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Focus Guard",
+  "description": "Blocks YouTube watch page to enforce focus",
+  "version": "1.0",
+
+  "permissions": [
+    "tabs",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "*://www.youtube.com/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  }
+}
